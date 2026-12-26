@@ -188,13 +188,6 @@ footer span { margin-right: auto; }
     @keyframes float { to { translate: 0 -9px; } }
     .arrived { animation: enter .65s cubic-bezier(.18,.75,.28,1) both; }
     @keyframes enter { from { opacity: .2; translate: 0 18px; } }
-    .work-item::before {
-        content: ""; position: absolute; inset: -4%; pointer-events: none;
-        background: radial-gradient(ellipse, var(--tint), transparent 70%);
-        opacity: 0; transition: opacity .6s; filter: blur(32px);
-    }
-    .work-item:is(:hover,:focus-within)::before { opacity: .28; }
-    .work-art { position: relative; }
 }
 @media (max-width: 370px) {
     nav.wrap { width: 94%; gap: 3px; }
@@ -202,15 +195,12 @@ footer span { margin-right: auto; }
     .brand { gap: 4px; }
     .brand img { width: 23px; }
 }
-@media (prefers-reduced-motion: no-preference) {
-    body { background-color: color-mix(in srgb, var(--paper), var(--ambient,var(--paper)) 12%); transition-duration: .65s; }
-    [data-theme="dark"] body { background-color: color-mix(in srgb, var(--paper), var(--ambient,var(--paper)) 5%); }
-}
+
 
 @media (pointer:fine) and (forced-colors:none) {
     body { cursor: url("../images/pointer.svg") 3 3, auto; }
     html body :is(a,button,summary,[role="button"]):not(:disabled),
-    html body .work-caption a::after { cursor: url("../images/bug-pointer.svg") 4 8, pointer; }
+    html body .app-card { cursor: url("../images/bug-pointer.svg") 4 8, pointer; }
     p, dd { cursor: text; }
 }
 html:has(.site-head) { scroll-padding-top: 96px; }
@@ -222,9 +212,7 @@ html:has(.site-head) { scroll-padding-top: 96px; }
 }
 .hero-resume { height: 54px; margin-right: 5px; }
 .hero-resume:hover, .contact-actions > :hover { border-color: var(--green); color: var(--green); }
-.work-intro, .contact-copy { font-size: clamp(16px,1.5vw,19px); color: var(--muted); margin-top: 18px; }
-.work-intro a { color: var(--green); font-weight: 600; }
-.work-intro a:hover { text-decoration: underline; }
+.contact-copy { font-size: clamp(16px,1.5vw,19px); color: var(--muted); margin-top: 18px; }
 .contact-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
 .contact-actions > [hidden] { display: none; }
 #copy-result { display: block; margin-top: 10px; color: var(--green); }

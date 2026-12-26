@@ -40,22 +40,7 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
             });
         }
     });
-    document.querySelectorAll('.metrics, .section > h2, .work-item, .career-bio, #skills').forEach(el => reveal.observe(el));
-}
-
-// Tint the page only while projects cross the middle of the viewport.
-if ('IntersectionObserver' in window) {
-    const active = new Set();
-    const ambient = new IntersectionObserver(entries => {
-        for (const entry of entries) {
-            if (entry.isIntersecting) active.add(entry.target);
-            else active.delete(entry.target);
-        }
-        const colors = Array.from(active, el => getComputedStyle(el).getPropertyValue('--tint'));
-        const tint = colors.length > 1 ? `color-mix(in srgb, ${colors[0]}, ${colors[1]})` : colors[0];
-        document.body.style.setProperty('--ambient', tint || 'var(--paper)');
-    }, { rootMargin: '-120px 0px -120px 0px' });
-    document.querySelectorAll('.work-item').forEach(item => ambient.observe(item));
+    document.querySelectorAll('.metrics, .section > h2, .app-card, .career-bio, #skills').forEach(el => reveal.observe(el));
 }
 
 const emailButton = document.querySelector('#copy-email');
