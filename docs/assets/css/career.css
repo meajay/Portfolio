@@ -1,0 +1,135 @@
+.career-roles {
+    margin-top: clamp(1.75rem, 4vw, 3.25rem);
+    border-top: 1px solid var(--line);
+}
+
+.career-roles details {
+    border-bottom: 1px solid var(--line);
+}
+
+.career-roles summary {
+    display: grid;
+    grid-template-columns: 31% 1fr auto 2.25rem;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.6rem 0;
+    list-style: none;
+    cursor: pointer;
+}
+
+.career-roles summary::-webkit-details-marker {
+    display: none;
+}
+
+.career-roles summary::after {
+    content: "";
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background:
+        linear-gradient(currentColor 0 0) center / 14px 2px no-repeat,
+        linear-gradient(currentColor 0 0) center / 2px 14px no-repeat;
+}
+
+.career-roles [open] summary::after {
+    background-size: 14px 2px, 0 0;
+}
+
+.career-roles summary:hover::after,
+.career-roles [open] summary::after {
+    color: var(--green);
+    border-color: currentColor;
+}
+
+.career-roles strong {
+    font-size: clamp(1.2rem, 2vw, 1.5rem);
+    letter-spacing: -.035em;
+    font-weight: 600;
+}
+
+.career-roles small {
+    font-size: .875rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.career-roles ul,
+.career-roles small,
+.career-bio p,
+.career-skills dd {
+    color: #505752;
+    line-height: 1.65;
+}
+
+.career-roles ul {
+    margin: 0 4rem 1.8rem calc(31% + 1.5rem);
+    padding-left: 1.15rem;
+    list-style: disc;
+}
+
+.career-roles li + li {
+    margin-top: .45rem;
+}
+
+.career-roles li::marker {
+    color: var(--green);
+}
+
+#about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 8vw, 8rem);
+}
+
+.career-bio p {
+    margin-top: 1.25rem;
+    max-width: 50ch;
+    font-size: 1.0625rem;
+}
+
+.career-bio p:first-of-type {
+    margin-top: 2rem;
+    font-size: clamp(1.25rem, 2vw, 1.5rem);
+    line-height: 1.45;
+    letter-spacing: -.025em;
+    color: var(--ink);
+}
+
+.career-skills > div {
+    border-top: 1px solid var(--line);
+    padding: 1.15rem 0;
+}
+
+.career-skills dt {
+    font-weight: 600;
+    margin-bottom: .25rem;
+}
+
+.career-skills dd {
+    margin: 0;
+}
+
+@media (max-width: 850px) {
+    #about {
+        grid-template-columns: 1fr;
+    }
+
+    .career-bio p {
+        max-width: 65ch;
+    }
+
+    .career-roles summary {
+        grid-template-columns: 1fr auto;
+        gap: .25rem .75rem;
+        padding: 1.25rem 0;
+    }
+
+    .career-roles summary::after {
+        grid-column: 2;
+        grid-row: 1 / 4;
+    }
+
+    .career-roles ul {
+        margin: 0 0 1.25rem;
+    }
+}
