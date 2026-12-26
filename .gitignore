@@ -30,3 +30,4 @@ build/
 # Gradle
 .gradle/
 local.properties
+node_modules/

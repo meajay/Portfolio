@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>MediBuddy · Speeding up the search for care — Ajay Chauhan</title>
+    <meta name="description" content="I rebuilt local search with Apache Lucene so patients could find consultations faster. During the pandemic, daily interactions grew from 3,500 to 8,000.">
+    <link rel="canonical" href="https://mobiledevajay.com/projects/medibuddy/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="MediBuddy · Speeding up the search for care">
+    <meta property="og:description" content="I rebuilt local search with Apache Lucene so patients could find consultations faster. During the pandemic, daily interactions grew from 3,500 to 8,000.">
+    <meta property="og:image" content="https://mobiledevajay.com/assets/images/apps/in.medibuddy_icon.png">
+    <meta property="og:url" content="https://mobiledevajay.com/projects/medibuddy/">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" href="../../assets/images/mark.svg">
+    <script src="../../assets/js/theme.js"></script>
+    <link rel="stylesheet" href="../../assets/css/styles.css">
+    <link rel="stylesheet" href="../../assets/css/study.css">
+</head>
+<body class="study study-medibuddy">
+    <a class="skip" href="#story">Skip to article</a>
+    <header>
+        <nav class="wrap" aria-label="Main">
+            <a class="brand" href="../../index.html"><img src="../../assets/images/mark.svg" alt="" width="37" height="34">Ajay Chauhan</a>
+            <button id="theme" aria-label="Dark mode" aria-pressed="false" hidden>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                    <path d="M21 13a9 9 0 1 1-10-10A8 8 0 0 0 21 13Z"/>
+                    <g><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></g>
+                </svg>
+            </button>
+            <a class="pill talk" href="../../index.html#apps">All work</a>
+        </nav>
+    </header>
+    <main id="story" class="wrap">
+        <article>
+            <div class="study-intro">
+                <div>
+                    <div class="study-id">
+                        <img src="../../assets/images/apps/in.medibuddy_icon.png" alt="" width="54" height="54">
+                        <div><strong>MediBuddy</strong><p>SDE-3, Android</p></div>
+                    </div>
+                    <h1>Speeding up the search for care<span>.</span></h1>
+                    <p class="lede">I rebuilt local search with Apache Lucene so patients could find consultations faster. During the pandemic, daily interactions grew from 3,500 to 8,000.</p>
+                    <p class="study-stat"><strong>99.9%</strong> crash-free rate during the rise in usage</p>
+                </div>
+                <div class="study-visual" aria-label="MediBuddy app previews" role="group">
+                    <a href="../../assets/images/apps/in.medibuddy_screen_0.png"><img src="../../assets/images/apps/in.medibuddy_screen_0.png" alt="MediBuddy healthcare platform" title="Open full screenshot"></a>
+                    <a href="../../assets/images/apps/in.medibuddy_screen_1.png"><img src="../../assets/images/apps/in.medibuddy_screen_1.png" alt="Healthcare service options" title="Open full screenshot"></a>
+                    <a href="../../assets/images/apps/in.medibuddy_screen_2.png"><img src="../../assets/images/apps/in.medibuddy_screen_2.png" alt="Video consultation" title="Open full screenshot"></a>
+                    <a href="../../assets/images/apps/in.medibuddy_screen_3.png"><img src="../../assets/images/apps/in.medibuddy_screen_3.png" alt="Medicine delivery" title="Open full screenshot"></a>
+                </div>
+            </div>
+            <section class="study-section">
+                <h2>Keep the lookup close to the patient</h2>
+                <div>
+                    <p>Before a consultation can start, a patient has to find the right service. I focused on that first step and rebuilt the Android search path around a local Lucene index.</p>
+                    <p>An index lets the app look up matching entries for a search term without scanning every description for every query. Search latency fell. Separately, I maintained a 99.9% crash-free rate as daily interactions more than doubled.</p>
+                    <a class="study-link" href="https://play.google.com/store/apps/details?id=in.medibuddy">View on Google Play ↗</a>
+                </div>
+            </section>
+            <section class="study-section">
+                <div>
+                    <p class="study-label">Illustrative design review</p>
+                    <h2>How would I balance speed and freshness?</h2>
+                </div>
+                <div>
+                    <p>A fast local match can still point to a service that is no longer available. I’d separate discovery from booking. The index can suggest a relevant service, while a current availability check determines whether the patient can book it.</p>
+                    <ol class="study-flow">
+                        <li><strong>Search</strong> Match indexed terms</li>
+                        <li><strong>Display</strong> Show relevant results</li>
+                        <li><strong>Verify</strong> Check current availability</li>
+                    </ol>
+                    <p>I’d time the interval between the last keystroke and the first usable result on a cold start and during repeat searches. I’d also test a stale index to see whether a patient can recover from an unavailable result.</p>
+                </div>
+            </section>
+        </article>
+    </main>
+    <footer class="wrap">
+        <a href="../../index.html#contact">Contact Ajay</a>
+        <a class="study-link" href="../nconnect/index.html">Next · NConnect →</a>
+    </footer>
+</body>
+</html>

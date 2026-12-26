@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>povo 2.0 · Buying mobile data on demand — Ajay Chauhan</title>
+    <meta name="description" content="KDDI’s povo 2.0 lets customers in Japan start with a zero-yen base plan and buy data, calls and other services as needed.">
+    <link rel="canonical" href="https://mobiledevajay.com/projects/povo/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="povo 2.0 · Buying mobile data on demand">
+    <meta property="og:description" content="KDDI’s povo 2.0 lets customers in Japan start with a zero-yen base plan and buy data, calls and other services as needed.">
+    <meta property="og:image" content="https://mobiledevajay.com/assets/images/apps/com.kddi.kdla.jp_icon.png">
+    <meta property="og:url" content="https://mobiledevajay.com/projects/povo/">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" href="../../assets/images/mark.svg">
+    <script src="../../assets/js/theme.js"></script>
+    <link rel="stylesheet" href="../../assets/css/styles.css">
+    <link rel="stylesheet" href="../../assets/css/study.css">
+</head>
+<body class="study study-povo">
+    <a class="skip" href="#story">Skip to article</a>
+    <header>
+        <nav class="wrap" aria-label="Main">
+            <a class="brand" href="../../index.html"><img src="../../assets/images/mark.svg" alt="" width="37" height="34">Ajay Chauhan</a>
+            <button id="theme" aria-label="Dark mode" aria-pressed="false" hidden>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                    <path d="M21 13a9 9 0 1 1-10-10A8 8 0 0 0 21 13Z"/>
+                    <g><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></g>
+                </svg>
+            </button>
+            <a class="pill talk" href="../../index.html#apps">All work</a>
+        </nav>
+    </header>
+    <main id="story" class="wrap">
+        <article>
+            <div class="study-intro">
+                <div>
+                    <div class="study-id">
+                        <img src="../../assets/images/apps/com.kddi.kdla.jp_icon.png" alt="" width="54" height="54">
+                        <div><strong>povo 2.0</strong><p>Android product analysis</p></div>
+                    </div>
+                    <h1>Buying mobile data on demand<span>.</span></h1>
+                    <p class="lede">KDDI’s povo 2.0 lets customers in Japan start with a zero-yen base plan and buy data, calls and other services as needed.</p>
+                    <p class="study-stat"><strong>1M+</strong> Google Play downloads</p>
+                </div>
+                <div class="study-visual" aria-label="povo 2.0 app previews" role="group">
+                    <a href="../../assets/images/apps/com.kddi.kdla.jp_screen_0.png"><img src="../../assets/images/apps/com.kddi.kdla.jp_screen_0.png" alt="Additional data purchase" title="Open full screenshot"></a>
+                    <a href="../../assets/images/apps/com.kddi.kdla.jp_screen_1.png"><img src="../../assets/images/apps/com.kddi.kdla.jp_screen_1.png" alt="International roaming" title="Open full screenshot"></a>
+                    <a href="../../assets/images/apps/com.kddi.kdla.jp_screen_2.png"><img src="../../assets/images/apps/com.kddi.kdla.jp_screen_2.png" alt="Data usage dashboard" title="Open full screenshot"></a>
+                    <a href="../../assets/images/apps/com.kddi.kdla.jp_screen_3.png"><img src="../../assets/images/apps/com.kddi.kdla.jp_screen_3.png" alt="Annual data offer" title="Open full screenshot"></a>
+                </div>
+            </div>
+            <section class="study-section">
+                <h2>A plan built around individual purchases</h2>
+                <div>
+                    <p>A traditional plan asks customers to estimate a month of usage in advance. With povo, a customer can choose an add-on, called a topping, when a new need arises. A traveler might need roaming for a trip while another customer wants data for a year.</p>
+                    <p>That changes what matters on the Android screen. The immediate questions are how much data remains, where an add-on works, what it costs and when it expires. The usage dashboard and topping catalog answer different parts of that decision.</p>
+                    <a class="study-link" href="https://play.google.com/store/apps/details?id=com.kddi.kdla.jp">View on Google Play ↗</a>
+                </div>
+            </section>
+            <section class="study-section">
+                <div>
+                    <p class="study-label">Illustrative design review</p>
+                    <h2>How would I handle delayed activation?</h2>
+                </div>
+                <div>
+                    <p>A customer might finish paying before the usage dashboard reflects the new allowance. If the app immediately returns to a low balance and a purchase button, the customer could buy the same topping twice.</p>
+                    <ol class="study-flow">
+                        <li><strong>Choose</strong> Allowance and validity</li>
+                        <li><strong>Purchase</strong> Confirm payment</li>
+                        <li><strong>Activate</strong> Refresh the allowance</li>
+                    </ol>
+                    <p>I’d show a pending activation alongside the existing allowance until the service confirms the update. I’d test reopening the app during that delay and check that the pending purchase remains visible.</p>
+                </div>
+            </section>
+        </article>
+    </main>
+    <footer class="wrap">
+        <a href="../../index.html#contact">Contact Ajay</a>
+        <a class="study-link" href="../circles-life/index.html">Next · Circles.Life →</a>
+    </footer>
+</body>
+</html>

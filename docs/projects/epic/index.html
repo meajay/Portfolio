@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Epic! Kids Books · Localizing subscription offers across three markets — Ajay Chauhan</title>
+    <meta name="description" content="I used feature flags to control subscription pricing from the server and coordinated localized checkout flows in the US, UK and India.">
+    <link rel="canonical" href="https://mobiledevajay.com/projects/epic/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Epic! Kids Books · Localizing subscription offers across three markets">
+    <meta property="og:description" content="I used feature flags to control subscription pricing from the server and coordinated localized checkout flows in the US, UK and India.">
+    <meta property="og:image" content="https://mobiledevajay.com/assets/images/apps/com.getepic.Epic_icon.png">
+    <meta property="og:url" content="https://mobiledevajay.com/projects/epic/">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" href="../../assets/images/mark.svg">
+    <script src="../../assets/js/theme.js"></script>
+    <link rel="stylesheet" href="../../assets/css/styles.css">
+    <link rel="stylesheet" href="../../assets/css/study.css">
+</head>
+<body class="study study-epic">
+    <a class="skip" href="#story">Skip to article</a>
+    <header>
+        <nav class="wrap" aria-label="Main">
+            <a class="brand" href="../../index.html"><img src="../../assets/images/mark.svg" alt="" width="37" height="34">Ajay Chauhan</a>
+            <button id="theme" aria-label="Dark mode" aria-pressed="false" hidden>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                    <path d="M21 13a9 9 0 1 1-10-10A8 8 0 0 0 21 13Z"/>
+                    <g><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></g>
+                </svg>
+            </button>
+            <a class="pill talk" href="../../index.html#apps">All work</a>
+        </nav>
+    </header>
+    <main id="story" class="wrap">
+        <article>
+            <div class="study-intro">
+                <div>
+                    <div class="study-id">
+                        <img src="../../assets/images/apps/com.getepic.Epic_icon.png" alt="" width="54" height="54">
+                        <div><strong>Epic! Kids Books</strong><p>Senior Android Engineer</p></div>
+                    </div>
+                    <h1>Localizing subscription offers across three markets<span>.</span></h1>
+                    <p class="lede">I used feature flags to control subscription pricing from the server and coordinated localized checkout flows in the US, UK and India.</p>
+                    <p class="study-stat"><strong>12%</strong> growth in annual subscription revenue</p>
+                </div>
+                <div class="study-visual" aria-label="Epic! Kids Books app previews" role="group">
+                    <a href="../../assets/images/apps/com.getepic.Epic_screen_0.png"><img src="../../assets/images/apps/com.getepic.Epic_screen_0.png" alt="Children’s digital library" title="Open full screenshot"></a>
+                    <a href="../../assets/images/apps/com.getepic.Epic_screen_1.png"><img src="../../assets/images/apps/com.getepic.Epic_screen_1.png" alt="Book collection" title="Open full screenshot"></a>
+                    <a href="../../assets/images/apps/com.getepic.Epic_screen_2.png"><img src="../../assets/images/apps/com.getepic.Epic_screen_2.png" alt="Read-to-me books" title="Open full screenshot"></a>
+                    <a href="../../assets/images/apps/com.getepic.Epic_screen_3.png"><img src="../../assets/images/apps/com.getepic.Epic_screen_3.png" alt="Audiobooks and videos" title="Open full screenshot"></a>
+                </div>
+            </div>
+            <section class="study-section">
+                <h2>The price has to match the purchase</h2>
+                <div>
+                    <p>A family browsing a reading app should see the same offer when they reach checkout. The engineering challenge was making pricing configurable while coordinating the Android purchase experience across three markets.</p>
+                    <p>I implemented the server-driven pricing logic with feature flags. That separated the decision about which offer to show from the interface that presented it. Annual subscription revenue rose 12%.</p>
+                    <a class="study-link" href="https://play.google.com/store/apps/details?id=com.getepic.Epic">View on Google Play ↗</a>
+                </div>
+            </section>
+            <section class="study-section">
+                <div>
+                    <p class="study-label">Illustrative design review</p>
+                    <h2>What if the offer changes during checkout?</h2>
+                </div>
+                <div>
+                    <p>Imagine a parent opens an annual offer just before a flag changes. If the purchase button reads a fresh flag while the screen still shows the earlier offer, the two can disagree. I’d bind the displayed terms and the purchase action to the same product selection.</p>
+                    <ol class="study-flow">
+                        <li><strong>Select</strong> Market and active offer</li>
+                        <li><strong>Confirm</strong> Store product and price</li>
+                        <li><strong>Present</strong> Localized purchase terms</li>
+                    </ol>
+                    <p>I’d test a flag change with checkout open, a missing product and a device whose language differs from its store market. If the terms change, I’d show the updated offer before asking the parent to confirm.</p>
+                </div>
+            </section>
+        </article>
+    </main>
+    <footer class="wrap">
+        <a href="../../index.html#contact">Contact Ajay</a>
+        <a class="study-link" href="../medibuddy/index.html">Next · MediBuddy →</a>
+    </footer>
+</body>
+</html>
