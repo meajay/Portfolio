@@ -2,19 +2,8 @@
     const showcase = document.querySelector('.showcase');
     const cards = [...showcase.querySelectorAll('.app-card')];
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-    const visible = new Set();
-    const observer = new IntersectionObserver(entries => {
-        for (const entry of entries) {
-            if (entry.isIntersecting) visible.add(entry.target);
-            else visible.delete(entry.target);
-        }
-        const active = [...visible].at(-1);
-        showcase.style.backgroundColor = active?.dataset.bodyBg || '';
-        showcase.style.setProperty('--glow', active?.dataset.bg || 'rgba(139,92,246,.12)');
-    }, { rootMargin: '-20% 0px' });
 
     for (const card of cards) {
-        observer.observe(card);
         const strip = card.querySelector('.app-screens-wrapper');
         strip.setAttribute('aria-label', card.querySelector('.app-name').textContent + ' screenshots');
         strip.setAttribute('role', 'group');

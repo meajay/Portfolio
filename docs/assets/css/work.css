@@ -5,48 +5,28 @@
   font-display: swap;
 }
 
-/* Keep the original dark showcase palette local to the app section. */
 .showcase {
-  --surface: rgba(20,15,35,.4);
-  --border: rgba(255,255,255,.1);
-  --border-hover: rgba(139,92,246,.45);
-  --violet: #8b5cf6;
-  --text: #fff;
-  --text-muted: #a4a4b4;
-  --text-dim: #a4a4b4;
-  background: #07050f;
-  color: var(--text);
-  font: 15px/1.6 Inter, sans-serif;
-  transition: background-color 1.5s ease-in-out;
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.6;
 }
-#apps {
-  background: radial-gradient(circle at 50% 40vh, var(--glow, rgba(139,92,246,.12)), transparent 70vh) fixed;
-    padding: 60px 4vw;
-  max-width: 1100px;
-  margin: 0 auto;
-  border-bottom: 1px solid var(--border);
-}
+#apps { padding-bottom: 0; }
+.app-card:last-child { margin-bottom: 0; }
 .sec-tag {
   font-size: 13px;
   font-weight: 600;
-  color: var(--violet);
+  color: var(--green);
   text-transform: uppercase;
   letter-spacing: 1.2px;
   margin-bottom: 16px;
   display: inline-block;
   padding: 4px 14px;
   border-radius: 20px;
-  background: rgba(139, 92, 246, 0.08);
-  border: 1px solid rgba(139, 92, 246, 0.2);
+  background: var(--wash);
+  border: 1px solid var(--line);
 }
 
-.sec-h {
-  font-size: clamp(32px, 5vw, 42px);
-  font-weight: 700;
-  letter-spacing: -1px;
-  margin-bottom: 32px;
-  line-height: 1.1;
-}
+.sec-h { margin-bottom: 32px; }
 .app-stats {
   display: flex;
   gap: 10px;
@@ -58,8 +38,8 @@
   display: flex;
   align-items: center;
   gap: 7px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--paper);
+  border: 1px solid var(--line);
   border-radius: 8px;
   padding: 7px 12px;
 }
@@ -73,47 +53,49 @@
 .stat-val {
   font-size: 14px;
   font-weight: 700;
-  color: #fff;
+  color: var(--ink);
   line-height: 1;
 }
 
 .stat-lbl {
   font-size: 11px;
   font-weight: 500;
-  color: var(--text-dim);
+  color: var(--muted);
   line-height: 1;
   margin-left: 2px;
 }
 
 /* Apps Showcase */
 .app-card {
+  font-family: Inter, sans-serif;
   display: grid;
   grid-template-columns: 1fr 1.6fr;
   gap: 40px;
   margin-bottom: 40px;
   align-items: start;
-  background: var(--surface);
-  border: 1px solid var(--border);
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
   border-radius: 20px;
   padding: 28px;
-  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
   transform: perspective(1000px);
   cursor: pointer;
 }
 
 .app-card:hover {
-  border-color: var(--border-hover);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+  border-color: var(--green);
+  box-shadow: 0 20px 50px rgba(7, 47, 28, 0.12);
   transform: perspective(1000px) translateY(-4px);
 }
 
 .app-icon {
+  background: white;
   width: 68px;
   height: 68px;
   border-radius: 16px;
   object-fit: cover;
   margin-bottom: 16px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 4px 20px rgba(7, 47, 28, 0.12);
 }
 
 .app-name {
@@ -126,14 +108,14 @@
 
 .app-meta {
   font-size: 14px;
-  color: var(--violet);
+  color: var(--green);
   margin-bottom: 16px;
   font-weight: 500;
 }
 
 .app-desc {
   font-size: 14.5px;
-  color: var(--text-muted);
+  color: var(--muted);
   line-height: 1.7;
   margin-bottom: 16px;
 }
@@ -145,10 +127,10 @@
   gap: 8px;
   padding: 9px 18px;
   margin-top: 4px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: var(--wash);
+  border: 1px solid var(--line);
   border-radius: 8px;
-  color: var(--text);
+  color: var(--ink);
   font-size: 13px;
   font-weight: 600;
   text-decoration: none;
@@ -167,7 +149,7 @@
 .play-badge:hover {
   background: rgba(0, 200, 83, 0.12);
   border-color: rgba(0, 200, 83, 0.4);
-  color: #fff;
+  color: var(--ink);
   transform: translateY(-2px);
   box-shadow: 0 4px 16px rgba(0, 200, 83, 0.2);
 }
@@ -201,7 +183,7 @@
   height: 350px;
   width: auto;
   border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--line);
   pointer-events: none;
 }
 
@@ -217,9 +199,7 @@
     gap: 24px;
   }
 }
-@media (max-width: 600px) {
-  #apps { padding: 50px 4vw; }
-}
+
 .app-card > * { min-width: 0; }
 .app-screens-wrapper { user-select: none; }
 @media (prefers-reduced-motion: reduce) {
