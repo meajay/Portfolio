@@ -339,7 +339,13 @@
         </div>
         <div class="wrap">
             <details class="work-ventures" id="ventures-content">
-                <summary>Early ventures</summary>
+                <summary>
+                    <svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+                        <path d="M14 26C19 14 29 6 42 6c0 13-8 23-20 28l-8-8Zm6-10-9 1-6 7 10 1m17 3-1 9-7 6-1-10"/>
+                        <circle cx="31" cy="17" r="4"/><path d="m12 31-5 5m10 0-5 5m1-6-7 7"/>
+                    </svg>
+                    <span>Early ventures<small>SurgeGrowth &amp; Swinguff</small></span>
+                </summary>
                 <div class="work-grid">
                     <article>
                         <img src="assets/images/apps/surgegrowth_ui.png" alt="SurgeGrowth architecture" loading="lazy">
@@ -355,59 +361,71 @@
             </details>
         </div>
         <section id="experience" class="wrap section" aria-labelledby="experience-heading">
-            <h2 id="experience-heading">Experience</h2>
+            <div class="career-head">
+                <h2 id="experience-heading">Experience</h2>
+                <a class="resume" href="assets/ajay-chauhan-resume.pdf" download>Résumé ↓ <small>PDF</small></a>
+            </div>
             <div class="career-roles">
                 <details open>
                     <summary>
-                        <strong>Circles.Life</strong>
-                        <span>Senior Android Engineer</span>
                         <small>Nov 2024 – Present</small>
+                        <img src="assets/images/apps/com.circles.selfcare_icon.png" width="50" height="50" loading="lazy" alt="">
+                        <span><strong>Circles.Life</strong>Senior Android Engineer</span>
+                        <span class="impact"><b>30%</b>fewer dropped frames</span>
                     </summary>
                     <ul>
                         <li>Led the migration of about half the Android codebase from Java to Kotlin.</li>
                         <li>Built the checkout flow for adding subscriptions to mobile plans, including 3D Secure payments.</li>
                         <li>Used CPU profiling to pinpoint UI stutters and cut dropped frames by 30%.</li>
                     </ul>
+                    <a href="projects/circles-life/">Read case study ↗</a>
                 </details>
                 <details>
                     <summary>
-                        <strong>Byju’s (Epic)</strong>
-                        <span>Senior Android Engineer</span>
                         <small>Jan 2022 – May 2024</small>
+                        <img src="assets/images/apps/com.getepic.Epic_icon.png" width="50" height="50" loading="lazy" alt="">
+                        <span><strong>Byju’s (Epic)</strong>Senior Android Engineer</span>
+                        <span class="impact"><b>12%</b>annual subscription revenue growth</span>
                     </summary>
                     <ul>
                         <li>Released an SDK that helped students ask questions in the app. Daily questions rose 40% worldwide.</li>
                         <li>Introduced server-controlled pricing with feature flags, increasing annual subscription revenue by 12%.</li>
                         <li>Coordinated the rollout of localized purchase flows in the US, UK and India.</li>
                     </ul>
+                    <a href="projects/epic/">Read case study ↗</a>
                 </details>
                 <details>
                     <summary>
-                        <strong>MediBuddy</strong>
-                        <span>SDE-3, Android</span>
                         <small>Feb 2019 – Jan 2022</small>
+                        <img src="assets/images/apps/in.medibuddy_icon.png" width="50" height="50" loading="lazy" alt="">
+                        <span><strong>MediBuddy</strong>SDE-3, Android</span>
+                        <span class="impact"><b>99.9%</b>crash-free rate</span>
                     </summary>
                     <ul>
                         <li>Rebuilt on-device search with Apache Lucene to help patients find consultations faster.</li>
                         <li>Maintained a 99.9% crash-free rate as daily interactions grew from 3,500 to 8,000 during the pandemic.</li>
                     </ul>
+                    <a href="projects/medibuddy/">Read case study ↗</a>
                 </details>
                 <details>
                     <summary>
-                        <strong>Nspira Management</strong>
-                        <span>Android Developer</span>
                         <small>Mar 2018 – Feb 2019</small>
+                        <img src="assets/images/apps/com.nspira.nconnect_icon.png" width="50" height="50" loading="lazy" alt="">
+                        <span><strong>Nspira Management</strong>Android Developer</span>
+                        <span class="impact"><b>50K</b>downloads in four months</span>
                     </summary>
                     <ul>
                         <li>Built and launched the NConnect apps, which reached 50,000 downloads in four months.</li>
                         <li>Built a real-time chat SDK with WebSockets so parents, teachers and school administrators could message each other.</li>
                     </ul>
+                    <a href="projects/nconnect/">Read case study ↗</a>
                 </details>
                 <details>
                     <summary>
-                        <strong>Zoyride</strong>
-                        <span>Android Developer</span>
                         <small>Feb 2017 – Jan 2018</small>
+                        <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M10 33v-9l4-10h20l4 10v9H10ZM11 23h26m-23 5h4m12 0h4M14 34v3m20-3v3" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/></svg>
+                        <span><strong>Zoyride</strong>Android Developer</span>
+                        <span class="impact"><b>50%</b>shorter release wait</span>
                     </summary>
                     <ul>
                         <li>Added shared cab rides and bike support using the Maps SDK.</li>
@@ -490,11 +508,11 @@
         <section class="wrap notes" aria-labelledby="notes-title">
             <h3>App case studies</h3>
             <div class="study-links">
-                <a href="projects/circles-life/">Circles.Life ↗</a>
-                <a href="projects/epic/">Epic! ↗</a>
-                <a href="projects/medibuddy/">MediBuddy ↗</a>
-                <a href="projects/nconnect/">NConnect ↗</a>
-                <a href="projects/povo/">povo 2.0 ↗</a>
+                <a href="projects/circles-life/"><img src="assets/images/apps/com.circles.selfcare_icon.png" width="50" height="50" loading="lazy" alt="">Circles.Life ↗</a>
+                <a href="projects/epic/"><img src="assets/images/apps/com.getepic.Epic_icon.png" width="50" height="50" loading="lazy" alt="">Epic! ↗</a>
+                <a href="projects/medibuddy/"><img src="assets/images/apps/in.medibuddy_icon.png" width="50" height="50" loading="lazy" alt="">MediBuddy ↗</a>
+                <a href="projects/nconnect/"><img src="assets/images/apps/com.nspira.nconnect_icon.png" width="50" height="50" loading="lazy" alt="">NConnect ↗</a>
+                <a href="projects/povo/"><img src="assets/images/apps/com.kddi.kdla.jp_icon.png" width="50" height="50" loading="lazy" alt="">povo 2.0 ↗</a>
             </div>
             <h3 id="notes-title">Engineering notes</h3>
             <details>
