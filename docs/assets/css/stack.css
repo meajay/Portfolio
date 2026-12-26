@@ -1,0 +1,120 @@
+#skills h3, .architecture-example h3 {
+    font-size: clamp(1.55rem, 2.2vw, 2rem);
+    line-height: 1.15;
+    letter-spacing: -.045em;
+}
+
+.stack-tools {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin-block: 1.4rem;
+    gap: .65rem;
+}
+
+.stack-tools li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    text-wrap: balance;
+    font-size: .875rem;
+    font-weight: 600;
+    line-height: 1.2;
+    gap: .7rem;
+}
+
+.stack-tools svg {
+    width: 56px;
+    height: 56px;
+    padding: 11px;
+    border: 1px solid var(--line);
+    background: white;
+    border-radius: 17px;
+    box-shadow: 0 5px 12px #142f2310;
+}
+
+.stack-list > div {
+    display: grid;
+    grid-template-columns: 7rem 1fr;
+    border-top: 1px solid var(--line);
+    padding-block: .8rem;
+    font-size: .96rem;
+}
+
+.stack-list dt, .architecture-label { font-weight: 650; }
+.stack-list dd, .architecture-example p:not(.architecture-label) {
+    color: color-mix(in srgb, var(--ink) 76%, var(--paper));
+}
+.architecture-example {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 8vw, 8rem);
+    align-items: center;
+    margin-top: clamp(2rem, 4vw, 3.25rem);
+}
+.architecture-label {
+    margin-bottom: .8rem;
+    color: var(--green);
+}
+.architecture-example p:not(.architecture-label) {
+    max-width: 56ch;
+    margin-top: 1rem;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+}
+.architecture-flow {
+    --wire: color-mix(in srgb, var(--green) 65%, var(--line));
+    display: grid;
+    padding: clamp(1rem, 3vw, 2.5rem);
+    background: radial-gradient(var(--line) 1px, transparent 1px) center / 16px 16px,
+                color-mix(in srgb, var(--green) 6%, var(--paper));
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    text-align: center;
+    font-weight: 650;
+    font-size: clamp(.85rem, 1.2vw, 1rem);
+    gap: 36px;
+}
+.flow-inputs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .75rem;
+    position: relative;
+}
+.flow-inputs div, .flow-output, .flow-module {
+    border: 1px solid var(--line);
+    padding: .8rem .3rem;
+    border-radius: 14px;
+    background: var(--paper);
+}
+.flow-inputs small { display: block; font-weight: 450; }
+.flow-inputs::after {
+    content: "";
+    position: absolute;
+    inset: 100% calc(25% - .1875rem) auto;
+    height: 18px;
+    border: solid var(--wire);
+    border-width: 0 1px 1px;
+    border-radius: 0 0 10px 10px;
+}
+.flow-module, .flow-output { width: 65%; margin-inline: auto; position: relative; }
+.flow-module { background: var(--green); color: var(--paper); border: none; }
+.flow-module::before, .flow-output::before {
+    content: "";
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    height: 18px;
+    width: 1px;
+    background: var(--wire);
+}
+.flow-output::before { height: 37px; }
+
+@media (max-width: 850px) {
+    .architecture-example { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+    .stack-tools { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+    .stack-list > div { grid-template-columns: 1fr; gap: .25rem; }
+}

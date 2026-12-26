@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; style-src 'self' 'unsafe-inline'">
     <meta name="referrer" content="strict-origin-when-cross-origin">
+    <script src="assets/js/theme.js"></script>
     <title>Ajay Chauhan — Senior Android Engineer</title>
     <meta name="description" content="Android apps and SDKs built by Ajay Chauhan, a senior Android engineer in Bengaluru with 8+ years working in telecom, education and healthcare.">
     <link rel="canonical" href="https://mobiledevajay.com/">
@@ -18,6 +19,7 @@
     <link rel="stylesheet" href="assets/css/styles.css">
     <link rel="stylesheet" href="assets/css/work.css">
     <link rel="stylesheet" href="assets/css/career.css">
+    <link rel="stylesheet" href="assets/css/stack.css">
     <script defer src="assets/js/main.js"></script>
     <script defer src="assets/js/work.js"></script>
     <script type="application/ld+json">
@@ -68,6 +70,12 @@
                 <a href="#experience">Experience</a>
                 <a href="#about">About</a>
             </div>
+            <button id="theme" aria-label="Dark mode" aria-pressed="false" hidden>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                    <path d="M21 13a9 9 0 1 1-10-10A8 8 0 0 0 21 13Z"/>
+                    <g><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></g>
+                </svg>
+            </button>
             <a class="pill talk" href="#contact">Let’s talk <svg aria-hidden="true"><use href="#arrow"/></svg></a>
         </nav>
     </header>
@@ -77,7 +85,7 @@
                 <p class="status">Available for work</p>
                 <h1>Ajay Chauhan<span>.</span></h1>
                 <p class="role">Senior Android Engineer</p>
-                <p class="lede">I build Android apps and SDKs used by <strong>10M+ people</strong>. Over the past <strong>8+ years</strong>, I’ve worked across telecom, education and healthcare.</p>
+                <p class="lede">I build Android apps and SDKs for telecom, education and healthcare. My focus is fast interfaces, reliable payments and reusable Kotlin libraries.</p>
                 <div class="actions">
                     <a class="pill" href="#apps">View my work <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
                     <a href="https://github.com/meajay" target="_blank" rel="noopener noreferrer" class="nav-icon"
@@ -96,7 +104,8 @@
             </a>
                 </div>
             </div>
-            <div class="art" aria-hidden="true">
+            <div class="art">
+                <button id="model" hidden aria-pressed="false">View in 3D</button>
                 <img src="assets/images/android.webp" width="864" height="864" fetchpriority="high" alt="">
                 <svg class="tile kotlin" viewBox="0 0 40 40">
                     <defs><linearGradient id="k" x2="1" y2=".7"><stop stop-color="#ff7327"/><stop offset=".45" stop-color="#ec3c9b"/><stop offset="1" stop-color="#772aff"/></linearGradient></defs>
@@ -116,6 +125,12 @@
                 </svg>
             </div>
         </section>
+        <dl class="metrics wrap" aria-label="Career highlights">
+            <div><dt>Years in Android</dt><dd><span>8</span>+</dd></div>
+            <div><dt>People reached</dt><dd><span>10</span>M+</dd></div>
+            <div><dt>Fewer dropped frames at Circles.Life</dt><dd><span>30</span>%</dd></div>
+            <div><dt>Annual subscription revenue growth at Epic</dt><dd><span>12</span>%</dd></div>
+        </dl>
         <section id="apps" class="wrap section" aria-labelledby="work-title">
             <h2 id="work-title">Selected work</h2>
             <div class="work-grid">
@@ -343,25 +358,69 @@
                 <h2 id="about-heading">About me</h2>
                 <p>I’m Ajay, an Android engineer based in Bengaluru. Since 2017, I’ve worked on apps that help people book rides, talk to doctors, learn and manage their mobile plans.</p>
                 <p>I like working on the parts of an app people notice when something goes wrong. That might mean tracking down a dropped frame, making a payment flow more reliable or building an SDK that other teams can use across their apps.</p>
+                <a class="resume" download href="assets/ajay-chauhan-resume.pdf">Download résumé ↓ <small>PDF</small></a>
             </div>
-            <dl id="skills" class="career-skills" aria-label="Technical skills">
+            <div id="skills" aria-labelledby="skills-title">
+                <h3 id="skills-title">Tech stack</h3>
+                <ul class="stack-tools">
+                    <li>
+                        <svg viewBox="0 0 40 40" aria-hidden="true">
+                            <defs><linearGradient id="stack-kotlin" x2="1" y2=".7"><stop stop-color="#ff7327"/><stop offset=".45" stop-color="#ec3c9b"/><stop offset="1" stop-color="#772aff"/></linearGradient></defs>
+                            <path fill="url(#stack-kotlin)" d="M2 2h36L20 20l18 18H2Z"/>
+                        </svg>Kotlin
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 44 48" aria-hidden="true">
+                            <path fill="#eb521a" d="M25 0C32 9 8 10 20 22 14 13 34 11 25 0ZM34 9C20 14 18 18 25 23 31 27 25 29 25 29 35 24 17 21 34 9Z"/>
+                            <g fill="none" stroke="#3584b0" stroke-linecap="round" stroke-width="2">
+                                <path d="M14 23C-3 27 13 31 32 26M13 30C7 33 20 35 29 32M15 36C12 38 20 40 27 37M34 24C44 21 44 31 32 34M9 38C-8 43 20 47 36 41M18 47Q39 46 41 41"/>
+                            </g>
+                        </svg>Java
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 40 42" aria-hidden="true">
+                            <path fill="#3ddc84" d="M20 0 38 10v21L20 42 2 31V10Z"/>
+                            <path fill="#4285f4" d="m2 10 18 11v21L2 31Z"/>
+                            <path fill="#08334e" d="M38 10 20 21v21l18-11Z"/>
+                            <path fill="#fff" d="m20 9 11 6v12l-11 6-11-6V15Z"/>
+                        </svg>Jetpack Compose
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 44 44" aria-hidden="true">
+                            <circle cx="22" cy="23" r="20" fill="#4385f5"/>
+                            <path d="M5 21a17 17 0 0 0 34 0" stroke="#8dc5ff" fill="none" stroke-width="4"/>
+                            <path d="M10 39 22 10l12 29" stroke="#fff" fill="none" stroke-width="5"/>
+                            <circle cx="22" cy="10" r="7" fill="#36d881" stroke="#fff" stroke-width="3"/>
+                        </svg>Android Studio
+                    </li>
+                </ul>
+                <dl class="stack-list">
+                    <div><dt>UI</dt><dd>Material Design, server-driven UI</dd></div>
+                    <div><dt>Architecture</dt><dd>Clean Architecture, MVVM, MVI, Hilt, Coroutines, Kotlin Flow</dd></div>
+                    <div><dt>Payments</dt><dd>In-app purchases, RevenueCat, 3D Secure, A/B testing</dd></div>
+                    <div><dt>Quality</dt><dd>CPU profiling, crash analysis, CI/CD automation</dd></div>
+                </dl>
+            </div>
+        </section>
+
+        <section id="architecture" class="wrap section" aria-labelledby="architecture-title">
+            <h2 id="architecture-title">Android architecture</h2>
+            <div class="architecture-example">
                 <div>
-                    <dt>Android &amp; UI</dt>
-                    <dd>Kotlin, Java, Jetpack Compose, Material Design, server-driven UI</dd>
+                    <p class="architecture-label">SurgeGrowth · 2024</p>
+                    <h3>Inside a subscription SDK</h3>
+                    <p>How can a team test a new paywall without shipping a new version of its app?</p>
+                    <p>I built the Android module to fetch products and live prices directly from Google Play. A separate remote configuration controlled which paywall people saw. That let the team run A/B tests while keeping prices tied to the store.</p>
                 </div>
-                <div>
-                    <dt>Architecture</dt>
-                    <dd>Clean Architecture, MVVM, MVI, Hilt, Coroutines, Kotlin Flow</dd>
-                </div>
-                <div>
-                    <dt>Monetization</dt>
-                    <dd>In-app purchases, RevenueCat, 3D Secure, A/B testing</dd>
-                </div>
-                <div>
-                    <dt>Performance &amp; delivery</dt>
-                    <dd>CPU profiling, crash analysis, CI/CD automation</dd>
-                </div>
-            </dl>
+                <figure class="architecture-flow" aria-label="The SDK combines live Google Play pricing and remote experiment settings to display a paywall in the app.">
+                    <div class="flow-inputs">
+                        <div>Google Play<small>Products and prices</small></div>
+                        <div>Remote config<small>Experiment variant</small></div>
+                    </div>
+                    <div class="flow-module">Android SDK</div>
+                    <div class="flow-output">In-app paywall</div>
+                </figure>
+            </div>
         </section>
         <section id="contact" class="wrap section">
             <h2>Let’s talk<span>.</span></h2>
@@ -370,6 +429,7 @@
     </main>
     <footer class="wrap">
         <span>© Ajay Chauhan</span>
+        <a download href="assets/ajay-chauhan-resume.pdf">Résumé ↓</a>
         <a href="https://github.com/meajay">GitHub</a>
         <a href="https://linkedin.com/in/mobiledevajay">LinkedIn</a>
         <a href="#top">Back to top ↑</a>

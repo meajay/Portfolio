@@ -57,7 +57,7 @@
 .career-roles small,
 .career-bio p,
 .career-skills dd {
-    color: #505752;
+    color: var(--muted);
     line-height: 1.65;
 }
 
