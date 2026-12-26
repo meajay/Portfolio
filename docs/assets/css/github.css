@@ -1,0 +1,34 @@
+.gh-head { display: flex; flex-wrap: wrap; gap: 16px; align-items: baseline; justify-content: space-between; }
+.gh-head a { font-weight: 650; color: var(--green); }
+.gh-head a:hover { text-decoration: underline; }
+.gh-intro { margin: 20px 0 32px; color: var(--muted); max-width: 60ch; font-size: 1.0625rem; }
+.gh-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; }
+.gh-grid a {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: clamp(20px,2.3vw,34px);
+}
+.gh-grid a:is(:hover,:focus-visible) {
+    border-color: var(--green);
+    background: color-mix(in srgb, var(--green) 4%, transparent);
+}
+.gh-grid svg {
+    width: 28px;
+    height: 28px;
+    fill: none;
+    stroke: var(--green);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.gh-grid h3 { margin: 22px 0 8px; font-size: 1.375rem; letter-spacing: -.035em; }
+.gh-grid p { color: var(--muted); margin-bottom: 26px; }
+.gh-grid code { margin-top: auto; font-size: .8125rem; color: var(--green); overflow-wrap: anywhere; }
+@media (max-width: 860px) {
+    .gh-grid { grid-template-columns: minmax(0,1fr); }
+    .gh-grid h3 { margin-top: 14px; }
+    .gh-grid p { margin-bottom: 18px; }
+}

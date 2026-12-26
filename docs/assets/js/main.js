@@ -43,22 +43,6 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
     document.querySelectorAll('.metrics, .section > h2, .work-item, .career-bio, #skills').forEach(el => reveal.observe(el));
 }
 
-const model = document.querySelector('#model');
-if ('WebGL2RenderingContext' in window) {
-    model.hidden = false;
-    model.onclick = () => {
-        model.textContent = 'Loading…';
-        model.onclick = null;
-        const script = document.createElement('script');
-        script.src = 'assets/js/mascot.min.js';
-        script.onerror = () => {
-            model.textContent = '3D unavailable';
-            model.disabled = true;
-        };
-        document.head.append(script);
-    };
-}
-
 // Tint the page only while projects cross the middle of the viewport.
 if ('IntersectionObserver' in window) {
     const active = new Set();
@@ -73,3 +57,41 @@ if ('IntersectionObserver' in window) {
     }, { rootMargin: '-120px 0px -120px 0px' });
     document.querySelectorAll('.work-item').forEach(item => ambient.observe(item));
 }
+
+const emailButton = document.querySelector('#copy-email');
+if (navigator.clipboard) {
+    emailButton.hidden = false;
+    emailButton.addEventListener('click', async () => {
+        const status = document.querySelector('#copy-result');
+        const address = document.querySelector('.email');
+        try {
+            await navigator.clipboard.writeText(address.textContent.trim());
+            status.textContent = 'Email address copied.';
+        } catch {
+            const range = document.createRange();
+            range.selectNodeContents(address);
+            getSelection().removeAllRanges();
+            getSelection().addRange(range);
+            status.textContent = 'Copy the selected address using your browser’s copy command.';
+        }
+    });
+}
+
+const sections = Array.from(document.querySelectorAll('#links a'), link => ({
+    link, section: document.querySelector(link.hash)
+}));
+function highlightSection() {
+    const current = sections.find(({section}) => {
+        const rect = section.getBoundingClientRect();
+        return rect.top <= 140 && rect.bottom > 140;
+    });
+    for (const entry of sections) {
+        if (entry === current) entry.link.setAttribute('aria-current', 'location');
+        else entry.link.removeAttribute('aria-current');
+    }
+}
+document.addEventListener('scroll', highlightSection, { passive: true });
+highlightSection();
+const portrait = document.querySelector('.portrait');
+if (portrait.complete && !portrait.naturalWidth) portrait.hidden = true;
+portrait.addEventListener('error', () => { portrait.hidden = true; });

@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; style-src 'self' 'unsafe-inline'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https://avatars.githubusercontent.com; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'; style-src 'self' 'unsafe-inline'">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <script src="assets/js/theme.js"></script>
     <title>Ajay Chauhan — Senior Android Engineer</title>
@@ -13,13 +13,16 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://mobiledevajay.com/">
     <meta property="og:description" content="Explore the Android apps and SDKs I’ve built for products reaching 10M+ users.">
-    <meta property="og:image" content="https://mobiledevajay.com/assets/images/android.webp">
+    <meta property="og:image" content="https://mobiledevajay.com/assets/images/mascot.webp">
     <meta name="twitter:card" content="summary">
     <link rel="icon" href="assets/images/mark.svg">
     <link rel="stylesheet" href="assets/css/styles.css">
     <link rel="stylesheet" href="assets/css/work.css">
     <link rel="stylesheet" href="assets/css/career.css">
     <link rel="stylesheet" href="assets/css/stack.css">
+    <script defer src="assets/js/mascot.min.js"></script>
+    <link rel="stylesheet" href="assets/css/github.css">
+    <script defer src="assets/js/github.js"></script>
     <script defer src="assets/js/main.js"></script>
     <script defer src="assets/js/work.js"></script>
     <script type="application/ld+json">
@@ -28,7 +31,7 @@
       "@type": "Person",
       "name": "Ajay Chauhan",
       "url": "https://mobiledevajay.com/",
-      "image": "https://mobiledevajay.com/assets/images/android.webp",
+      "image": "https://mobiledevajay.com/assets/images/mascot.webp",
       "jobTitle": "Senior Android Engineer",
       "description": "Senior Android Engineer with 8+ years of experience architecting scalable mobile platforms for 10M+ users across Telecom, EdTech, and HealthTech.",
       "email": "official.achauhan@gmail.com",
@@ -52,7 +55,7 @@
       ]
     }
     </script>
-    <noscript><style>@media(max-width:760px){nav.wrap{flex-wrap:wrap;height:auto;padding-block:16px}.toggle{display:none}#links{position:static;display:flex;transform:none;order:2;justify-content:center;padding:6px 0;border:0}}</style></noscript>
+    <noscript><style>@media(max-width:760px){nav.wrap{flex-wrap:wrap;height:auto;padding-block:16px}.toggle{display:none}#links{position:static;display:flex;transform:none;order:2;flex-wrap:wrap;justify-content:center;padding:6px 0;border:0}}</style></noscript>
 </head>
 <body id="top">
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -61,7 +64,7 @@
         </symbol>
     </svg>
     <a class="skip" href="#main">Skip to content</a>
-    <header>
+    <header class="site-head">
         <nav class="wrap" aria-label="Main">
             <a class="brand" href="#top"><img src="assets/images/mark.svg" alt="" width="37" height="34">Ajay Chauhan</a>
             <button class="toggle" aria-controls="links" aria-expanded="false" aria-label="Menu"></button>
@@ -69,6 +72,7 @@
                 <a href="#apps">Work</a>
                 <a href="#experience">Experience</a>
                 <a href="#about">About</a>
+                <a href="#architecture">Engineering</a>
             </div>
             <button id="theme" aria-label="Dark mode" aria-pressed="false" hidden>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
@@ -82,12 +86,13 @@
     <main id="main">
         <section id="hero" class="wrap">
             <div class="intro">
-                <p class="status">Available for work</p>
+                <p class="status">Bengaluru, India</p>
                 <h1>Ajay Chauhan<span>.</span></h1>
                 <p class="role">Senior Android Engineer</p>
-                <p class="lede">I build Android apps and SDKs for telecom, education and healthcare. My focus is fast interfaces, reliable payments and reusable Kotlin libraries.</p>
+                <p class="lede">I build Android apps and SDKs in Kotlin. At Circles.Life, I work on smoother screens and more reliable payments for mobile plans.</p>
                 <div class="actions">
                     <a class="pill" href="#apps">View my work <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                    <a class="hero-resume" download href="assets/ajay-chauhan-resume.pdf">Résumé ↓</a>
                     <a href="https://github.com/meajay" target="_blank" rel="noopener noreferrer" class="nav-icon"
                 aria-label="GitHub">
                 <svg viewBox="0 0 24 24">
@@ -105,8 +110,7 @@
                 </div>
             </div>
             <div class="art">
-                <button id="model" hidden aria-pressed="false">View in 3D</button>
-                <img src="assets/images/android.webp" width="864" height="864" fetchpriority="high" alt="">
+                <img class="model-poster" src="assets/images/mascot.webp" width="1062" height="968" fetchpriority="high" alt="">
                 <svg class="tile kotlin" viewBox="0 0 40 40">
                     <defs><linearGradient id="k" x2="1" y2=".7"><stop stop-color="#ff7327"/><stop offset=".45" stop-color="#ec3c9b"/><stop offset="1" stop-color="#772aff"/></linearGradient></defs>
                     <path fill="url(#k)" d="M1 1h38L20 20l19 19H1Z"/>
@@ -133,6 +137,7 @@
         </dl>
         <section id="apps" class="wrap section" aria-labelledby="work-title">
             <h2 id="work-title">Selected work</h2>
+            <p class="work-intro">Explore the apps or read how I <a href="projects/circles-life/">cut dropped frames by 30% at Circles.Life ↗</a></p>
             <div class="work-grid">
                 <article class="work-item work-povo">
                     <div class="work-art">
@@ -143,7 +148,7 @@
                     <div class="work-caption">
                         <img src="assets/images/apps/com.kddi.kdla.jp_icon.png" width="50" height="50" alt="" loading="lazy">
                         <div>
-                            <h3><a href="https://play.google.com/store/apps/details?id=com.kddi.kdla.jp">povo 2.0</a></h3>
+                            <h3><a href="projects/povo/" data-package="com.kddi.kdla.jp">povo 2.0</a></h3>
                             <p>Mobile plans · 1M+ downloads</p>
                         </div>
                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
@@ -167,7 +172,7 @@
                     <div class="work-caption">
                         <img src="assets/images/apps/com.getepic.Epic_icon.png" width="50" height="50" alt="" loading="lazy">
                         <div>
-                            <h3><a href="https://play.google.com/store/apps/details?id=com.getepic.Epic">Epic! Kids Books</a></h3>
+                            <h3><a href="projects/epic/" data-package="com.getepic.Epic">Epic! Kids Books</a></h3>
                             <p>Digital library · 10M+ downloads</p>
                         </div>
                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
@@ -191,7 +196,7 @@
                     <div class="work-caption">
                         <img src="assets/images/apps/in.medibuddy_icon.png" width="50" height="50" alt="" loading="lazy">
                         <div>
-                            <h3><a href="https://play.google.com/store/apps/details?id=in.medibuddy">MediBuddy</a></h3>
+                            <h3><a href="projects/medibuddy/" data-package="in.medibuddy">MediBuddy</a></h3>
                             <p>Healthcare · 10M+ downloads</p>
                         </div>
                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
@@ -215,7 +220,7 @@
                     <div class="work-caption">
                         <img src="assets/images/apps/com.nspira.nconnect_icon.png" width="50" height="50" alt="" loading="lazy">
                         <div>
-                            <h3><a href="https://play.google.com/store/apps/details?id=com.nspira.nconnect">NConnect</a></h3>
+                            <h3><a href="projects/nconnect/" data-package="com.nspira.nconnect">NConnect</a></h3>
                             <p>School communication · 50K+ downloads</p>
                         </div>
                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
@@ -238,7 +243,7 @@
                     <div class="work-caption">
                         <img src="assets/images/apps/com.circles.selfcare_icon.png" width="50" height="50" alt="" loading="lazy">
                         <div>
-                            <h3><a href="https://play.google.com/store/apps/details?id=com.circles.selfcare">Circles.Life</a></h3>
+                            <h3><a href="projects/circles-life/" data-package="com.circles.selfcare">Circles.Life</a></h3>
                             <p>Telecom</p>
                         </div>
                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
@@ -355,9 +360,9 @@
 
         <section id="about" class="wrap section" aria-labelledby="about-heading">
             <div class="career-bio">
-                <h2 id="about-heading">About me</h2>
-                <p>I’m Ajay, an Android engineer based in Bengaluru. Since 2017, I’ve worked on apps that help people book rides, talk to doctors, learn and manage their mobile plans.</p>
-                <p>I like working on the parts of an app people notice when something goes wrong. That might mean tracking down a dropped frame, making a payment flow more reliable or building an SDK that other teams can use across their apps.</p>
+                <h2 id="about-heading"><img class="portrait" src="https://avatars.githubusercontent.com/u/22421806?v=4&amp;s=192" referrerpolicy="no-referrer" loading="lazy" width="78" height="78" alt="">About me</h2>
+                <p>I’m Ajay Chauhan. I started in 2017 building ride-sharing features. Since then I’ve worked on classroom chat, doctor search, reading subscriptions and mobile plans.</p>
+                <p>I like starting with the moment someone gets stuck. At MediBuddy, that meant helping a patient find a doctor faster. At Circles.Life, it meant tracking down the work behind a stuttering screen. I’m also interested in collaborating on Kotlin libraries and Android tools.</p>
                 <a class="resume" download href="assets/ajay-chauhan-resume.pdf">Download résumé ↓ <small>PDF</small></a>
             </div>
             <div id="skills" aria-labelledby="skills-title">
@@ -405,6 +410,7 @@
 
         <section id="architecture" class="wrap section" aria-labelledby="architecture-title">
             <h2 id="architecture-title">Android architecture</h2>
+            <div class="engineering-links"><a href="#skills">Tech stack ↑</a><a href="#github">Code on GitHub ↓</a></div>
             <div class="architecture-example">
                 <div>
                     <p class="architecture-label">SurgeGrowth · 2024</p>
@@ -422,18 +428,72 @@
                 </figure>
             </div>
         </section>
+        <section class="wrap notes" aria-labelledby="notes-title">
+            <h3 id="notes-title">Engineering notes</h3>
+            <details>
+                <summary>What does “30% fewer dropped frames” tell us?</summary>
+                <p>A frame count needs a workload. Picture two runs through the same screen on the same device. If the first drops 100 frames and the second drops 70, that’s a 30% reduction. Those numbers illustrate the calculation. They aren’t the raw Circles.Life measurements.</p>
+                <p>The next question is where those 70 frames land. A long stall during checkout can feel worse than several small hitches spread across a session. I’d inspect the slowest frames alongside the total and compare the same interaction before and after a change.</p>
+                <a href="projects/circles-life/">Read the Circles.Life case study ↗</a>
+            </details>
+            <details>
+                <summary>When should an Android app search on the device?</summary>
+                <p>In a doctor directory, matching a partially typed name and checking an appointment slot have different freshness requirements. A local index can return a name while the user types. A cached appointment time could already be taken.</p>
+                <p>That distinction shapes the design. Keep the searchable text small, decide when to refresh it, and confirm availability with the booking system before offering a slot. Compare the time to first result against the storage and update cost of the index.</p>
+                <a href="projects/medibuddy/">Read the MediBuddy case study ↗</a>
+            </details>
+            <details>
+                <summary>What belongs in a paywall experiment?</summary>
+                <p>Consider testing two layouts for the same subscription. One leads with the monthly plan, the other with the annual plan. The experiment controls the order. The store supplies the price for each product in the customer’s market.</p>
+                <p>If the annual offer is unavailable, a hard-coded price could advertise something the customer can’t buy. A safer design would show only available offers and record which layout actually appeared. Otherwise the experiment might count a variant nobody saw.</p>
+                <a href="projects/epic/">Read the Epic case study ↗</a>
+            </details>
+        </section>
+        <section id="github" class="wrap section" aria-labelledby="github-title">
+            <div class="gh-head">
+                <h2 id="github-title">Code on GitHub</h2>
+                <a href="https://github.com/meajay?tab=repositories"><span>All repositories</span> ↗</a>
+            </div>
+            <p class="gh-intro">Three Android samples from my public repositories. Each link opens the source file for the feature.</p>
+            <div class="gh-grid">
+                <a href="https://github.com/meajay/Contacts-App/blob/master/app/src/main/java/com/example/contacts/data/ContactRepository.kt" data-repo="Contacts-App">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg>
+                    <h3>Contacts in Kotlin</h3>
+                    <p>Follow the repository layer between contacts fetched with Retrofit and records stored locally in Room.</p>
+                    <code>ContactRepository.kt ↗</code>
+                </a>
+                <a href="https://github.com/meajay/android_chat_library/blob/master/chat/src/main/java/teacher/nconnect/com/chat/MainChat.java" data-repo="android_chat_library">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-9l-6 4v-4a2 2 0 0 1-1-2V6a2 2 0 0 1 2-2ZM8 9h8m-8 4h5"/></svg>
+                    <h3>Chat library</h3>
+                    <p>Explore the Java entry point for a socket-based chat library with message listeners and local storage.</p>
+                    <code>MainChat.java ↗</code>
+                </a>
+                <a href="https://github.com/meajay/VideoPlayer/blob/master/app/src/main/java/videoplayer/ngo/me/com/videoplayer/my_exoplayer/MyExoPlayerCacheFactory.java" data-repo="VideoPlayer">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m10 8 6 4-6 4Z"/></svg>
+                    <h3>Video caching</h3>
+                    <p>See how a custom ExoPlayer data source caches streamed video for playback without a connection.</p>
+                    <code>MyExoPlayerCacheFactory.java ↗</code>
+                </a>
+            </div>
+        </section>
+
         <section id="contact" class="wrap section">
             <h2>Let’s talk<span>.</span></h2>
+            <p class="contact-copy">Have an Android role, a tricky performance problem or a Kotlin project in mind?</p>
             <a class="email" href="mailto:official.achauhan@gmail.com">official.achauhan@gmail.com <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <div class="contact-actions">
+                <button hidden id="copy-email">Copy email</button>
+                <a href="https://linkedin.com/in/mobiledevajay">LinkedIn ↗</a>
+                <a href="https://github.com/meajay">GitHub ↗</a>
+                <a download href="assets/ajay-chauhan-resume.pdf">Résumé ↓</a>
+            </div>
+            <span role="status" id="copy-result"></span>
         </section>
     </main>
     <footer class="wrap">
-        <span>© Ajay Chauhan</span>
-        <a download href="assets/ajay-chauhan-resume.pdf">Résumé ↓</a>
-        <a href="https://github.com/meajay">GitHub</a>
-        <a href="https://linkedin.com/in/mobiledevajay">LinkedIn</a>
+        <span>© Ajay Chauhan · Bengaluru, India</span>
         <a href="#top">Back to top ↑</a>
+        <small class="credit">Android robot adapted from work by Google under <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</small>
     </footer>
-    <small class="wrap credit">Android robot adapted from work by Google under <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</small>
 </body>
 </html>

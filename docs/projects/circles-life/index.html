@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Circles.Life · Finding the cause of dropped frames — Ajay Chauhan</title>
+    <meta name="description" content="At Circles.Life, I used CPU profiling to trace UI stutters in the Android app. After the fixes, the app dropped 30% fewer frames.">
+    <link rel="canonical" href="https://mobiledevajay.com/projects/circles-life/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Circles.Life · Finding the cause of dropped frames">
+    <meta property="og:description" content="At Circles.Life, I used CPU profiling to trace UI stutters in the Android app. After the fixes, the app dropped 30% fewer frames.">
+    <meta property="og:image" content="https://mobiledevajay.com/assets/images/apps/com.circles.selfcare_icon.png">
+    <meta property="og:url" content="https://mobiledevajay.com/projects/circles-life/">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" href="../../assets/images/mark.svg">
+    <script src="../../assets/js/theme.js"></script>
+    <link rel="stylesheet" href="../../assets/css/styles.css">
+    <link rel="stylesheet" href="../../assets/css/study.css">
+</head>
+<body class="study study-circles-life">
+    <a class="skip" href="#story">Skip to article</a>
+    <header>
+        <nav class="wrap" aria-label="Main">
+            <a class="brand" href="../../index.html"><img src="../../assets/images/mark.svg" alt="" width="37" height="34">Ajay Chauhan</a>
+            <button id="theme" aria-label="Dark mode" aria-pressed="false" hidden>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                    <path d="M21 13a9 9 0 1 1-10-10A8 8 0 0 0 21 13Z"/>
+                    <g><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></g>
+                </svg>
+            </button>
+            <a class="pill talk" href="../../index.html#apps">All work</a>
+        </nav>
+    </header>
+    <main id="story" class="wrap">
+        <article>
+            <div class="study-intro">
+                <div>
+                    <div class="study-id">
+                        <img src="../../assets/images/apps/com.circles.selfcare_icon.png" alt="" width="54" height="54">
+                        <div><strong>Circles.Life</strong><p>Senior Android Engineer</p></div>
+                    </div>
+                    <h1>Finding the cause of dropped frames<span>.</span></h1>
+                    <p class="lede">At Circles.Life, I used CPU profiling to trace UI stutters in the Android app. After the fixes, the app dropped 30% fewer frames.</p>
+                    <p class="study-stat"><strong>30%</strong> fewer dropped frames</p>
+                </div>
+                <div class="study-visual" aria-label="Circles.Life app previews" role="group">
+                    <a href="../../assets/images/apps/com.circles.selfcare_screen_0.png"><img src="../../assets/images/apps/com.circles.selfcare_screen_0.png" alt="Mobile plan overview" title="Open full screenshot"></a>
+                    <a href="../../assets/images/apps/com.circles.selfcare_screen_1.png"><img src="../../assets/images/apps/com.circles.selfcare_screen_1.png" alt="Circles.Life self-service features" title="Open full screenshot"></a>
+                    <a href="../../assets/images/apps/com.circles.selfcare_screen_2.png"><img src="../../assets/images/apps/com.circles.selfcare_screen_2.png" alt="Data usage dashboard" title="Open full screenshot"></a>
+                    <a href="../../assets/images/apps/com.circles.selfcare_screen_3.png"><img src="../../assets/images/apps/com.circles.selfcare_screen_3.png" alt="Loyalty rewards" title="Open full screenshot"></a>
+                </div>
+            </div>
+            <section class="study-section">
+                <h2>Start with the stutter</h2>
+                <div>
+                    <p>The symptom was visible. The cause was harder to see. A slow interaction can involve a chain of callbacks, layout work and drawing. A CPU profile helped me narrow the investigation to the work that coincided with the stutter.</p>
+                    <p>I also led the migration of roughly half the self-care codebase from Java to Kotlin and built checkout for add-ons across multiple mobile subscriptions, including 3D Secure payments. The frame-drop result belongs to the performance work.</p>
+                    <a class="study-link" href="https://play.google.com/store/apps/details?id=com.circles.selfcare">View on Google Play ↗</a>
+                </div>
+            </section>
+            <section class="study-section">
+                <div>
+                    <p class="study-label">Illustrative design review</p>
+                    <h2>How would I check that a fix holds?</h2>
+                </div>
+                <div>
+                    <p>I’d replay one interaction on the same device with the same data and refresh rate. For each run, I’d line up late frames with CPU activity. A frequently called method is only a candidate if its work overlaps the missed deadline.</p>
+                    <ol class="study-flow">
+                        <li><strong>Replay</strong> Same gesture and device</li>
+                        <li><strong>Inspect</strong> Late frames and CPU work</li>
+                        <li><strong>Compare</strong> Before and after the fix</li>
+                    </ol>
+                    <p>I’d compare the fraction of late frames across repeated runs. If CPU time fell but frames still arrived late, I’d inspect the rendering pipeline before changing more application code.</p>
+                </div>
+            </section>
+        </article>
+    </main>
+    <footer class="wrap">
+        <a href="../../index.html#contact">Contact Ajay</a>
+        <a class="study-link" href="../epic/index.html">Next · Epic! Kids Books →</a>
+    </footer>
+</body>
+</html>

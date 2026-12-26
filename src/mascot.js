@@ -3,13 +3,17 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 
 const art = document.querySelector('.art');
 const photo = art.querySelector('img');
-const button = document.querySelector('#model');
+
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 let renderer;
 
 function init() {
     renderer = new T.WebGLRenderer({ alpha: true, antialias: true });
-    renderer.setSize(920, 836, false);
+    const resize = () => {
+        const width = Math.min(1060, Math.round(art.clientWidth * Math.min(2, devicePixelRatio)));
+        renderer.setSize(width, Math.round(width / 1.1), false);
+    };
+    resize();
     const scene = new T.Scene();
     const camera = new T.OrthographicCamera(-3.3, 3.3, 3, -3, .1, 40);
     camera.position.set(0, 3, 14);
@@ -62,7 +66,24 @@ function init() {
     }
 
     const canvas = renderer.domElement;
-    canvas.setAttribute('aria-hidden','true');
+    canvas.tabIndex = 0;
+    canvas.setAttribute('role','slider');
+    canvas.setAttribute('aria-label','Rotate Android mascot');
+    canvas.setAttribute('aria-valuemin','0');
+    canvas.setAttribute('aria-valuemax','359');
+    canvas.setAttribute('aria-valuenow','0');
+    canvas.addEventListener('keydown', e => {
+        const keys = {ArrowRight:15, ArrowUp:15, ArrowLeft:-15, ArrowDown:-15, Home:0, End:359};
+        if (!Object.hasOwn(keys,e.key)) return;
+        e.preventDefault();
+        const degrees = keys[e.key] + (e.key.startsWith('Arrow') ? Number(canvas.getAttribute('aria-valuenow')) : 0);
+        rotate(degrees * Math.PI / 180);
+        draw(performance.now());
+    });
+    function rotate(angle) {
+        drag = angle;
+        canvas.setAttribute('aria-valuenow', (Math.round(angle * 180 / Math.PI) % 360 + 360) % 360);
+    }
     photo.after(canvas);
     let drag = 0, start, x = 0, y = 0, visible = true, last = 0;
     canvas.onpointerdown = e => {
@@ -71,10 +92,10 @@ function init() {
     };
     canvas.onlostpointercapture = () => { start = undefined; };
     document.addEventListener('pointermove', e => {
-        if (canvas.hidden || !visible) return;
+        if (!visible || (reduced.matches && start === undefined)) return;
         const rect = canvas.getBoundingClientRect();
         if (start !== undefined) {
-            drag += (e.clientX - start) * 6 / rect.width;
+            rotate(drag + (e.clientX - start) * 6 / rect.width);
             start = e.clientX;
         }
         x = T.MathUtils.clamp((e.clientX-rect.left)/rect.width-.5,-1,1);
@@ -95,28 +116,22 @@ function init() {
     }
     function refresh() {
         renderer.setAnimationLoop(null);
-        if (canvas.hidden || !visible) return;
+        if (!visible || document.hidden) return;
         draw(performance.now());
         if (!reduced.matches) renderer.setAnimationLoop(animate);
     }
     new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; refresh(); }).observe(canvas);
     reduced.addEventListener('change',refresh);
-    button.onclick = () => {
-        canvas.hidden = !canvas.hidden;
-        photo.hidden = !canvas.hidden;
-        button.textContent = canvas.hidden ? 'View in 3D' : 'Back to illustration';
-        button.setAttribute('aria-pressed', !canvas.hidden);
-        refresh();
-    };
+    document.addEventListener('visibilitychange', refresh);
+    new ResizeObserver(() => { resize(); refresh(); }).observe(art);
+    canvas.addEventListener('webglcontextlost', () => { photo.hidden = false; canvas.hidden = true; });
+    canvas.addEventListener('webglcontextrestored', () => { photo.hidden = true; canvas.hidden = false; refresh(); });
     photo.hidden = true;
-    button.textContent = 'Back to illustration';
-    button.setAttribute('aria-pressed','true');
     refresh();
 }
 try { init(); } catch {
     renderer?.dispose();
     renderer?.domElement.remove();
     photo.hidden = false;
-    button.textContent = '3D unavailable';
-    button.disabled = true;
+
 }
